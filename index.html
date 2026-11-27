@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinton & World | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+<div id="splash">
+    <div class="splash-content">
+        <h1 class="reveal">Hi, I'm Clinton Ugwunayi</h1>
+        <p class="reveal">Welcome to my portfolio.... Please, let's get started </p>
+    </div>
+</div>
+
+<nav>
+        <div class="nav-content">
+            <div class="logo">
+                <span>L</span>
+                
+                <svg class="lightning-bolt" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z"/>
+                </svg>
+                
+                <span>VENET</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+ <header id="home" class="hero">
+        <div class="slider">
+            
+            <div class="slide active">
+                <div class="container">
+                    <h1 class="brand-title">LIVENET</h1>
+                    <p class="brand-tagline">Connecting your Vision.</p>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="container">
+                    <h1 class="slider-text">A space to call mine..</h1>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="container slide-three-content">
+                    <h1 class="slider-text">but can be yours too, only if you stay</h1>
+                    <div class="winky-face-container">
+                        <div class="winky-face">
+                            <div class="eye left"></div>
+                            <div class="eye right"></div>
+                            <div class="mouth"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="next-arrow" id="nextBtn">
+                <span>&#10140;</span>
+            </button>
+            
+        </div>
+    </header>
+
+        <!-- NAVIGATION ARROW -->
+        <button class="next-arrow" id="nextBtn">
+            <span>&#10140;</span> <!-- This is a CSS arrow code -->
+        </button>
+    </div>
+</header>
+
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2>  My Projects </h2>
+            <div class="project-grid">
+                
+                <div class="project-card">
+                    <h3>Sneaker E-Commerce</h3>
+                    <p>Coming Soon: A full-stack MERN store.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>Anime World </h3>
+                    <p>Coming Soon: Got bored? Watch some of your favorite Anime.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+<section id="contact" class="contact">
+        <div class="container form-container">
+            <h2>Contact Me</h2>
+            <p class="subtitle">I'm currently open to new opportunities. Let's build something great!</p>
+            
+            <form class="contact-form" netlify>
+                
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="your.email@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number (Optional)</label>
+                    <input type="tel" id="phone" name="phone" placeholder="(555) 555-1234">
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Let me know how I can help..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html> 
