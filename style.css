@@ -1,0 +1,427 @@
+/* RESET: Same as before */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BASE STYLES: Dark background like Disney+ */
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    /* This creates a subtle gradient so the background isn't "flat" black */
+    background: linear-gradient(180deg, #0f1014 0%, #1a1d29 100%);
+    color: #f9f9f9; /* Off-white text for better readability */
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    min-height: 100vh;
+}
+
+/* NAVIGATION: Dark and semi-transparent */
+nav {
+    /* 'rgba' allows us to set transparency (the 0.8 is 80% visible) */
+    background: rgba(15, 16, 20, 0.8);
+    /* This blurs the background behind the nav bar for a "glass" effect */
+    backdrop-filter: blur(10px);
+    height: 80px;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 40px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #f9f9f9;
+    font-weight: 500;
+    margin-left: 30px;
+    /* Transition makes the hover effect smooth instead of instant */
+    transition: color 0.3s ease;
+}
+
+/* Hover effect: Turns cyan when you mouse over it */
+.nav-links a:hover {
+    color: #00e5ff; 
+}
+
+/* HERO SECTION: Centered text with a "glow" */
+.hero {
+    height: 100vh; /* Keeps the section full-screen height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0f1014; /* Dark Navy background for the vertical cutoff */
+    /* REMOVED padding: 40px; to allow the inner box to touch the sides */
+}
+.hero h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    /* Letter spacing makes titles look more professional */
+    letter-spacing: -1px;
+}
+
+/* BUTTON: The "Disney Cyan" Button */
+.btn {
+    display: inline-block;
+    background: #00e5ff;
+    color: #000; /* Black text on bright blue */
+    padding: 15px 40px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: all 0.3s ease;
+    /* Box shadow creates that "glow" look */
+    box-shadow: 0 4px 15px rgba(0, 229, 255, 0.3);
+}
+
+/* Button Hover: Makes it grow and glow brighter */
+.btn:hover {
+    transform: scale(1.05); /* Slightly enlarges the button */
+    background: #00f2ff;
+    box-shadow: 0 6px 25px rgba(0, 229, 255, 0.5);
+}
+
+/* PROJECTS SECTION */
+.projects {
+    padding: 100px 0;
+    background: #0f1014;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+/* PROJECT CARD: Floating "Poster" Look */
+.project-card {
+    background: #1a1d29;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+/* Card Hover: Lifts the card up and adds a border glow */
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.project-card h3 {
+    color: #00e5ff;
+    margin-bottom: 10px;
+}
+
+/* SPLASH SCREEN CONTAINER: Full-screen black background */
+#splash {
+    position: fixed; /* Fixes it to the screen */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #000; /* Pure black like the Xbox boot up */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Makes sure it's on top of everything else */
+    transition: opacity 1s ease, visibility 1s; /* Smoothly fades out later */
+}
+
+/* FADE AWAY CLASS: We will add this with JavaScript later */
+#splash.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* REVEAL ANIMATION: This makes the text "slide up and fade in" */
+.reveal {
+    opacity: 0; /* Hidden by default */
+    transform: translateY(20px); /* Pushed down slightly */
+    animation: revealEffect 1.5s forwards; /* Runs the 'revealEffect' keyframes */
+}
+
+/* STAGGERING: Makes the second line appear after the first */
+p.reveal {
+    animation-delay: 0.8s; /* Waits 0.8 seconds before starting */
+}
+
+/* KEYFRAMES: The actual instructions for the "motion" */
+@keyframes revealEffect {
+    to {
+        opacity: 1; /* Fade to fully visible */
+        transform: translateY(0); /* Move back to original position */
+    }
+}
+
+.contact {
+    padding: 100px 0;
+    background: #0f1014; /* Dark Disney background */
+}
+
+/* Container specific for the form to make it narrower than projects */
+.form-container {
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+}
+
+/* Small subtitle text color */
+.subtitle {
+    color: #f9f9f9;
+    opacity: 0.8;
+    margin-bottom: 40px;
+}
+
+/* FORM GROUP: Vertical space between input fields */
+.form-group {
+    margin-bottom: 25px;
+    text-align: left; /* Aligns labels to the left */
+}
+
+/* LABELS: Styling the "What goes here" text */
+.form-group label {
+    display: block; /* Puts label on its own line */
+    color: #f9f9f9;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase; /* Match reference video style */
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+/* INPUT & TEXTAREA: The Disney+ look (dark, rounded) */
+.contact-form input,
+.contact-form textarea {
+    width: 100%; /* Spans full width of form */
+    padding: 15px;
+    background: #1a1d29; /* Slightly lighter dark background */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle dark border */
+    border-radius: 4px; /* Standard rounded corners */
+    color: #f9f9f9; /* Off-white text */
+    font-family: inherit; /* Uses page font */
+    transition: all 0.3s ease; /* Smooth interaction */
+}
+
+/* Placeholder Text Color */
+.contact-form ::placeholder {
+    color: rgba(249, 249, 249, 0.4);
+}
+
+/* FOCUS STATE: The crucial "Premium" feel!
+   When you click into a field, it gets a cyan outline and glow */
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none; /* Removes default browser blue ring */
+    border-color: #00e5ff; /* Disney Cyan Border */
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.4); /* Subtle Cyan Glow */
+}
+
+/* Adjusting textarea specifically */
+.contact-form textarea {
+    resize: vertical; /* Allows user to drag it taller, but not wider */
+}
+
+/* Submit button adjustments */
+.btn-submit {
+    width: 100%; /* Makes button fill the form width */
+    cursor: pointer; /* Changes mouse to hand cursor */
+    border: none; /* Removes default button border */
+    font-family: inherit;
+}
+/* SLIDER LAYOUT */
+/* ==========================================================================
+   LIVENET SLIDER CYBER THEME (DISNEY+ TRIBUTE STYLE)
+   ========================================================================== */
+
+/* THE SLIDER CORE CONTAINER: Replaced beige with dark premium gradient styling */
+.slider {
+    position: relative;
+    width: 100%;
+    height: 75vh;
+    background: linear-gradient(180deg, #14161f 0%, #0f1014 100%); /* Premium dark interface fill */
+    overflow: hidden;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.8), 0 4px 20px rgba(0, 0, 0, 0.6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* CAROUSEL SLIDES MASTER RULES */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    z-index: 1;
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 2; /* Forces active content safely above background calculations */
+}
+
+/* TYPOGRAPHY ARCHITECTURE: Crisp premium text overrides for readability against dark fields */
+.slide h1.slider-text {
+    color: #f9f9f9; /* High-contrast off-white text variant */
+    font-size: 3rem;
+    padding: 0 40px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* SLIDE THREE STRUCTURAL FIX: Forces child items to align vertically down the center matrix */
+.slide-three-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- THE NAVIGATION ARROW RENDER REPAIR --- */
+.next-arrow {
+    position: absolute;
+    bottom: 50px;
+    right: 50px;
+    background: transparent;
+    border: 2px solid #00e5ff; /* Matches your premium cyan glow theme */
+    color: #00e5ff;
+    font-size: 2rem;
+    padding: 10px 20px;
+    border-radius: 50%;
+    /* FIX: Added pointer cursor behavior to instantly signal clickability to visitors */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 100; /* Keeps active trigger safely on the highest interactive field layer */
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+}
+
+.next-arrow:hover {
+    background: #00e5ff;
+    color: #0f1014; /* Flips color profile values cleanly during user interaction */
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.6);
+}
+
+/* --- WINKY FACE CENTER POSITION & TINT REPAIR --- */
+.winky-face-container {
+    margin-top: 40px;
+    width: 100%;
+    display: flex;
+    justify-content: center; /* Centers block alignment elements perfectly horizontally */
+    align-items: center;
+}
+
+.winky-face {
+    width: 85px;
+    height: 85px;
+    background: #00e5ff; /* Face canvas changes to Glowing Cyan for high cyberpunk contrast */
+    border-radius: 50%;
+    position: relative;
+    animation: rotateFace 6s linear infinite; /* Smooth layout rotation cycle tracking */
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.4);
+}
+
+/* Face Vector Features */
+.eye {
+    width: 11px;
+    height: 11px;
+    background: #0f1014; /* Deep interface dark tone elements for eyes */
+    border-radius: 50%;
+    position: absolute;
+    top: 26px;
+}
+
+.left { left: 22px; }
+.right { 
+    right: 22px; 
+    animation: winkEye 2s infinite;
+}
+
+.mouth {
+    width: 42px;
+    height: 22px;
+    border-bottom: 5px solid #0f1014; /* Dark structural contour boundary arc for smile smile expression */
+    border-radius: 50%;
+    position: absolute;
+    bottom: 16px;
+    left: 21px;
+}
+
+/* Animation: Infinite Rotation */
+@keyframes rotateFace {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Animation: The Wink (Scaling the eye to 0) */
+@keyframes winkEye {
+    0%, 90%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+}
+/* LOGO CONTAINER: Using Flexbox to align text and the SVG icon side-by-side */
+.logo {
+    display: flex;
+    align-items: center;
+    font-family: 'Orbitron', sans-serif; /* High-tech gaming/cyber font */
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #f9f9f9;
+}
+
+/* THE LIGHTNING SVG: Controlling the size and creating the electric cyan glow */
+.lightning-bolt {
+    width: 24px;
+    height: 32px;
+    fill: #00e5ff; /* Disney Cyan Base Color */
+    margin: 0 -2px; /* Pulls letters slightly closer to lock the bolt in place */
+    /* Dropshadow creates an external neon glow effect behind the vector bolt */
+    filter: drop-shadow(0 0 8px #00e5ff);
+}
+
+/* TYPOGRAPHY OVERRIDES: Applying our premium fonts globally */
+body {
+    font-family: 'Inter', sans-serif; /* Clean font used by modern tech startups */
+}
+
+/* BRAND TITLE: Large focal display text on the home banner */
+.brand-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 5rem !important; /* Forces title to be extra large */
+    letter-spacing: 4px;
+    color: #1a1d29; /* Dark Navy text contrasting on the Beige Box */
+}
+
+/* BRAND TAGLINE: Subtext matching your mockup vision */
+.brand-tagline {
+    font-size: 1.5rem;
+    color: #1a1d29;
+    opacity: 0.8;
+    margin-top: 10px;
+    font-weight: 500;
+}
