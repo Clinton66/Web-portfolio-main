@@ -414,13 +414,13 @@ body {
     font-family: 'Orbitron', sans-serif;
     font-size: 5rem !important; /* Forces title to be extra large */
     letter-spacing: 4px;
-    color: #1a1d29; /* Dark Navy text contrasting on the Beige Box */
+    color: #f9f9f9; /* Dark Navy text contrasting on the Beige Box */
 }
 
 /* BRAND TAGLINE: Subtext matching your mockup vision */
 .brand-tagline {
     font-size: 1.5rem;
-    color: #1a1d29;
+    color: #f9f9f9;
     opacity: 0.8;
     margin-top: 10px;
     font-weight: 500;
