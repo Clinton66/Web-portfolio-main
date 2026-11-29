@@ -133,6 +133,15 @@ nav {
     margin-bottom: 10px;
 }
 
+.resume {
+    padding: 100px 0;
+    background: #0f1014;
+}
+
+.resume .btn {
+    margin-top: 20px;
+} 
+
 /* SPLASH SCREEN CONTAINER: Full-screen black background */
 #splash {
     position: fixed; /* Fixes it to the screen */
