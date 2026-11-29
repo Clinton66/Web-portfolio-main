@@ -45,3 +45,4 @@ function resetTimer() {
     slideInterval = setInterval(nextSlide, 6000);
 }
 
+//https://soccer100.st/ 
