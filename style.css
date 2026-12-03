@@ -434,3 +434,19 @@ body {
     margin-top: 10px;
     font-weight: 500;
 }
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.resume {
+    padding: 100px 0;
+    background: #0f1014;
+}
+
+.resume .btn {
+    margin-top: 10px;
+}
